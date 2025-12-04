@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Admin</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="firebase.js"></script>
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>Entrar no Painel</h2>
+
+  <input id="email" placeholder="Email">
+  <input id="senha" type="password" placeholder="Senha">
+  <button id="loginBtn">Entrar</button>
+</div>
+
+<script type="module">
+import { auth, signInWithEmailAndPassword } from "./firebase.js";
+
+loginBtn.onclick = async ()=>{
+  try{
+    await signInWithEmailAndPassword(auth, email.value, senha.value);
+    location.href = "admin.html";
+  }catch(e){
+    alert("Erro ao entrar");
+  }
+};
+</script>
+
+</body>
+</html>

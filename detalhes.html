@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalhes do Imóvel — Llopes Imóveis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+/* ------------------------------
+   HEADER
+------------------------------ */
+header {
+  background: #0f5abb;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* SEARCHBAR */
+/* SEARCHBAR dentro do header */
+.searchbar {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  margin: 0 16px;
+}
+
+.searchbar input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+
+/* MENU */
+.menu-btn {
+  font-size: 30px;
+  cursor: pointer;
+  color: #fff;
+  background: none;
+  border: none;
+  display: none;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* MENU MOBILE */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  right: 15px;
+  background: #fff;
+  width: 200px;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.mobile-menu a {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  color: #222;
+  text-decoration: none;
+}
+
+/* ------------------------------
+   GALERIA / CARROSSEL
+------------------------------ */
+.gallery {
+  width: 100%;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 38px;
+  color: #fff;
+  background: rgba(0,0,0,0.35);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.arrow-left { left: 12px; }
+.arrow-right { right: 12px; }
+
+/* Botões Favoritar e Compartilhar */
+.action-buttons {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.action-btn {
+  background: #fff;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: 0.25s;
+  border: none;
+}
+
+.action-btn:hover { transform: scale(1.08); }
+.action-btn:active { transform: scale(0.92); }
+.favorited { color: #ff0033 !important; }
+
+/* Thumbnails */
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.thumbs img {
+  width: 90px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: 0.2s;
+}
+
+.thumbs img.active {
+  opacity: 1;
+  border: 2px solid #0048ff;
+}
+
+/* ------------------------------
+   INFO
+------------------------------ */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.details-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 25px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0048ff;
+}
+
+.badge {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+}
+.sale { background: #0039ff; }
+.rent { background: #0091ff; }
+
+.caracteristicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+
+.carac-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f2f2f2;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+.carac-item i {
+  font-size: 20px;
+  color: #00287d;
+}
+
+
+/* DESCRIÇÃO */
+.desc-box {
+  max-height: 140px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.desc-box.open {
+  max-height: 650px;
+}
+
+.vermais-btn {
+  margin-top: 10px;
+  cursor: pointer;
+  color: #0055ff;
+  font-weight: 700;
+}
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+footer {
+  background: #ffffff;
+  padding: 45px 20px;
+  margin-top: 50px;
+  color: #000;
+}
+
+.f-wrap {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+footer h3 { font-size: 18px; margin-bottom: 10px; }
+footer p { margin: 6px 0; font-size: 15px; }
+
+.zap-footer {
+  color: #000;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+/* RESPONSIVO */
+@media(max-width:780px){
+  .nav { display:none; }
+  .menu-btn { display:block; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <img src="https://static.arboimoveis.com.br/white-label-assets/9.531_LLPI/logoo-lopes-imoveis-principal1729866763946.jpg">
+    <h1>LLOPES IMÓVEIS</h1>
+  </div>
+
+ 
+  <div class="searchbar">
+    <input id="q" type="text" placeholder="Buscar por bairro, cidade...">
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Início</a>
+    <a href="busca.html">Buscar</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Início</a>
+    <a href="busca.html">Buscar</a>
+    <a href="contato.html">Contato</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- GALERIA -->
+  <div class="gallery" id="gallery">
+
+
+    <img id="mainPhoto" src="https://via.placeholder.com/1200x800?text=Carregando...">
+
+<h2 id="titulo"></h2>
+<div class="price" id="preco"></div>
+<span id="tipoBadge"></span>
+
+    <div class="arrow arrow-left" id="prevBtn">&#10094;</div>
+    <div class="arrow arrow-right" id="nextBtn">&#10095;</div>
+  </div>
+
+  <div class="thumbs" id="thumbs"></div>
+
+  <div class="caracteristicas">
+
+  <div class="carac-item">
+    <i class="bi bi-door-closed"></i>
+    <span id="metaQuartos"></span>
+  </div>
+
+  <div class="carac-item">
+    <i class="bi bi-shower"></i>
+    <span id="metaBanheiros"></span>
+  </div>
+
+  <div class="carac-item">
+    <i class="bi bi-house-lock"></i>
+    <span id="metaSuites"></span>
+  </div>
+
+  <div class="carac-item">
+    <i class="bi bi-car-front"></i>
+    <span id="metaGaragem"></span>
+  </div>
+
+</div>
+    <h3>Endereço</h3>
+    <p id="endereco">Carregando...</p>
+
+    <h3>Descrição</h3>
+    <div class="desc-box" id="descBox">
+      <p id="descricao">Carregando...</p>
+    </div>
+
+    <div class="vermais-btn" id="btnDesc" onclick="toggleDesc()">Ver mais ▾</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-wrap">
+    <div>
+      <h3>Contato</h3>
+      <p><strong>Lopes Corretor</strong></p>
+      <p>📞 (73) 99984-1361</p>
+      <p><strong>Wellinton Lopes</strong></p>
+      <p>📞 (73) 98165-4001</p>
+      <p>📧 trabalhoimobiliariaS2@gmail.com</p>
+      <a href="https://wa.me/5573999841361" class="zap-footer">📞 Fale Conosco</a>
+    </div>
+
+    <div>
+      <h3>Endereço</h3>
+      <p><strong>Green Gold</strong></p>
+      <p>BR 367 — Condomínio Green Gold Jardins</p>
+      <p>Eunápolis / BA</p>
+      <p>Seg a Sex: 8:30 às 17:30</p>
+    </div>
+  </div>
+
+  <div class="rodape-bottom">
+    © <span id="ano"></span> Lopes Imóveis — Todos os direitos reservados.
+  </div>
+</footer>
+
+<!-- FIREBASE + SCRIPT -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ANO
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+// ID DO IMÓVEL
+const id = new URLSearchParams(window.location.search).get("id");
+
+function money(v) {
+  return "R$ " + Number(v).toLocaleString("pt-BR");
+}
+
+let fotos = [];
+let index = 0;
+
+function updatePhoto() {
+  document.getElementById("mainPhoto").src = fotos[index];
+  document.querySelectorAll(".thumbs img").forEach((t,i)=>t.classList.toggle("active", i === index));
+}
+
+async function load() {
+  const snap = await getDoc(doc(db, "imoveis", id));
+  if (!snap.exists()) {
+    alert("Imóvel não encontrado.");
+    return;
+  }
+
+  const im = snap.data();
+
+  fotos = im.fotos?.length ? im.fotos : [im.capa];
+  index = 0;
+  updatePhoto();
+
+  const thumbs = document.getElementById("thumbs");
+  thumbs.innerHTML = "";
+  fotos.forEach((f,i)=>{
+    const t = document.createElement("img");
+    t.src = f;
+    if(i === 0) t.classList.add("active");
+    t.onclick = () => { index = i; updatePhoto(); };
+    thumbs.appendChild(t);
+  });
+
+  document.getElementById("prevBtn").onclick = () => {
+    index = (index - 1 + fotos.length) % fotos.length;
+    updatePhoto();
+  };
+  document.getElementById("nextBtn").onclick = () => {
+    index = (index + 1) % fotos.length;
+    updatePhoto();
+  };
+
+
+  // TEXTO
+  const badge = document.getElementById("tipoBadge");
+  badge.textContent = im.tipo?.toUpperCase();
+  badge.className = "badge " + (im.tipo === "venda" ? "sale" : "rent");
+
+document.getElementById("titulo").textContent = im.titulo;
+document.getElementById("preco").textContent = money(im.preco);
+
+
+// ÍCONES SVG
+const iconQuarto = `<svg width="18" height="18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h14M5 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-9 4h10v5H5z"/></svg>`;
+const iconBanheiro = `<svg width="18" height="18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v4m-4 0h8l1 9H4l1-9z"/></svg>`;
+const iconSuite = `<svg width="18" height="18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="3"/><path d="M4 14c1-2 3-3 5-3s4 1 5 3"/></svg>`;
+const iconGaragem = `<svg width="18" height="18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V7L9 3l6 4v5"/><path d="M5 12h10v4H5z"/></svg>`;
+
+document.getElementById("metaQuartos").innerHTML =
+  iconQuarto + ` ${(im.quartos||"?")} quartos`;
+
+document.getElementById("metaBanheiros").innerHTML =
+  iconBanheiro + ` ${(im.banheiros||"?")} banheiros`;
+
+document.getElementById("metaSuites").innerHTML =
+  iconSuite + ` ${(im.suites||"0")} suítes`;
+
+document.getElementById("metaGaragem").innerHTML =
+  iconGaragem + ` ${(im.garagem||"0")} vagas`;
+
+
+// ENDEREÇO
+document.getElementById("endereco").textContent =
+  `${im.rua||""}\n${im.bairro||""} — ${im.cidade||""}`;
+
+
+// DESCRIÇÃO
+document.getElementById("descricao").textContent = im.descricao || "Sem descrição.";
+
+} // ← FECHA A FUNÇÃO load() AQUI
+
+// AGORA SIM, CHAMA O LOAD FORA DA FUNÇÃO
+load();
+
+
+/* BUSCA */
+function search() {
+  const q = document.getElementById("q").value.trim();
+  if (q) window.location.href = `busca.html?q=${encodeURIComponent(q)}`;
+}
+window.search = search;
+
+/* MENU MOBILE */
+function toggleMenu() {
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+}
+window.toggleMenu = toggleMenu;
+
+/* VER MAIS */
+function toggleDesc() {
+  const box = document.getElementById("descBox");
+  const btn = document.getElementById("btnDesc");
+
+  box.classList.toggle("open");
+  btn.textContent = box.classList.contains("open") ? "Ver menos ▴" : "Ver mais ▾";
+}
+window.toggleDesc = toggleDesc;
+
+/* FAVORITAR */
+const favBtn = document.getElementById("btnFav");
+let isFav = false;
+
+favBtn.onclick = () => {
+  isFav = !isFav;
+  if (isFav) favBtn.classList.add("favorited");
+  else favBtn.classList.remove("favorited");
+
+  localStorage.setItem("fav_" + id, isFav);
+};
+
+if (localStorage.getItem("fav_" + id) === "true") {
+  isFav = true;
+  favBtn.classList.add("favorited");
+}
+
+/* COMPARTILHAR */
+const shareBtn = document.getElementById("btnShare");
+
+shareBtn.onclick = async () => {
+  const url = window.location.href;
+
+  if (navigator.share) {
+    await navigator.share({
+      title: "Imóvel — Llopes Imóveis",
+      text: "Veja este imóvel:",
+      url: url
+    });
+  } else {
+    navigator.clipboard.writeText(url);
+    alert("Link copiado!");
+  }
+};
+</script>
+</body>
+</html>

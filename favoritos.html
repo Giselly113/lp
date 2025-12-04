@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoritos — Llopes Imóveis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: "Nunito", sans-serif; }
+body { margin: 0; background: #f7f8fa; }
+
+header {
+  background:#002d68;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+header h1 {
+  color:#fff;
+  font-size:20px;
+  margin:0;
+  font-weight:800;
+}
+
+main {
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.results {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px;
+}
+
+.property-card {
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,0.06);
+  cursor:pointer;
+  transition:.25s;
+  position:relative;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow:0 12px 26px rgba(0,0,0,0.12);
+}
+
+.media {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+}
+
+.badge {
+  position:absolute;
+  top:16px;
+  left:16px;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
+  color:white;
+}
+
+.sale { background:#023dff; }
+.rent { background:#0170ff; }
+
+.body { padding:16px; }
+.body h4 { margin:0 0 6px; font-size:17px; font-weight:700; }
+
+.meta { font-size:13px; color:#666; margin-bottom:6px; }
+.price { font-size:19px; font-weight:800; color:#0241fc; }
+
+/* Botão remover */
+.remove-btn {
+  position:absolute;
+  top:16px;
+  right:16px;
+  background:white;
+  border:none;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⭐ Favoritos</h1>
+  <a href="index.html" style="color:white; text-decoration:none; font-size:15px">← Voltar</a>
+</header>
+
+<main>
+  <h2 style="margin-bottom:15px; color:#444">Imóveis salvos</h2>
+  <div id="results" class="results"></div>
+</main>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const resultsEl = document.getElementById("results");
+
+/* ---------- UTIL ---------- */
+function choosePhoto(im) {
+  return im?.fotos?.[0] || im.capa || "https://via.placeholder.com/800x600?text=Sem+foto";
+}
+function money(v) {
+  return v ? "R$ " + Number(v).toLocaleString("pt-BR") : "Sob consulta";
+}
+
+/* ---------- CARREGAR FAVORITOS ---------- */
+async function loadFavorites() {
+  const favs = JSON.parse(localStorage.getItem("favoritos") || "[]");
+
+  if (favs.length === 0) {
+    resultsEl.innerHTML = "<p style='color:#777'>Nenhum imóvel salvo ainda.</p>";
+    return;
+  }
+
+  resultsEl.innerHTML = "<p style='color:#777'>Carregando...</p>";
+
+  const items = [];
+
+  for (const id of favs) {
+    const ref = doc(db, "imoveis", id);
+    const snap = await getDoc(ref);
+    if (snap.exists()) items.push({ id, ...snap.data() });
+  }
+
+  render(items);
+}
+
+/* ---------- REMOVER FAVORITO ---------- */
+function removeFavorite(id) {
+  let favs = JSON.parse(localStorage.getItem("favoritos") || "[]");
+  favs = favs.filter(x => x !== id);
+  localStorage.setItem("favoritos", JSON.stringify(favs));
+  loadFavorites();
+}
+
+/* ---------- RENDER ---------- */
+function render(items) {
+  resultsEl.innerHTML = "";
+
+  items.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "property-card";
+
+    card.innerHTML = `
+      <button class="remove-btn" onclick="removeFavorite('${it.id}')">×</button>
+
+      <img class="media" src="${choosePhoto(it)}">
+      <div class="badge ${it.tipo === "venda" ? "sale" : "rent"}">${it.tipo?.toUpperCase()}</div>
+
+      <div class="body">
+        <h4>${it.titulo || "Sem título"}</h4>
+        <div class="meta">${it.cidade || ""} • ${it.quartos || "?"} quartos</div>
+        <div class="price">${money(it.preco)}</div>
+      </div>
+    `;
+
+    card.onclick = (e) => {
+      if (e.target.classList.contains("remove-btn")) return;
+      window.location.href = `detalhes.html?id=${it.id}`;
+    };
+
+    resultsEl.appendChild(card);
+  });
+}
+
+window.removeFavorite = removeFavorite;
+loadFavorites();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Llopes Imóveis — Busca</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ------------------------------
+   BASE
+------------------------------ */
+* { box-sizing: border-box; font-family: "Nunito", sans-serif; }
+body { margin: 0; background:#f7f8fa; color:#222; }
+
+/* ------------------------------
+   HEADER 
+------------------------------ */
+header{
+  background:#0f5abb;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+  position:relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  height: 48px;
+  width: 48px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+/* SEARCHBAR dentro do header */
+.searchbar {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  margin: 0 16px;
+}
+
+.searchbar input {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+/* menu button (mobile) */
+.menu-btn {
+  display: none;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+/* ------------------------------
+   HERO / BANNER 
+------------------------------ */
+.hero {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* BANNER MENOR */
+.banner-hero {
+  width: 100%;
+  height: 100px; /* banner menor */
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  background: #ddd;
+}
+
+.banner-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Texto dentro do banner (opcional) */
+.banner-text {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0px 3px 10px rgba(0,0,0,0.7);
+}
+
+/* ------------------------------
+   FILTRO HORIZONTAL
+------------------------------ */
+.filter-horizontal {
+  max-width: 1200px;
+  margin: 16px auto;
+  padding: 14px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-horizontal select,
+.filter-horizontal input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  font-size: 14px;
+}
+
+.filter-horizontal button {
+  background: #063af5;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* small stat (count) inside filter bar */
+.filter-count {
+  min-width: 90px;
+  text-align: center;
+  font-weight: 700;
+  color: #333;
+}
+
+/* ------------------------------
+   MAIN / RESULTS
+------------------------------ */
+.main {
+  max-width: 1200px;
+  margin: 18px auto 50px;
+  padding: 0 20px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* ------------------------------
+   CARD MODELO IGUAL AO DA IMAGEM
+------------------------------ */
+.property-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* FOTO */
+.media-box {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pontinhos */
+.dots {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  opacity: 0.6;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Favorito */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 0 0 6px #000000;
+  z-index: 6;
+}
+.fav-btn.active { color: #ffd400; }
+
+/* BODY */
+.body {
+  padding: 12px 14px 8px;
+}
+
+.categoria {
+  color: #0259e4;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.body h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #222;
+}
+
+.meta {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.caracs {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.caracs .item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+}
+.caracs svg { stroke: #444; }
+
+/* situacao badge on top-right */
+.situacao {
+  position: absolute;
+  top: 10px;
+  right: 12px; /* mudou de left para right */
+  font-size: 12px;
+  background: #ca0202;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  z-index: 5;
+}
+
+
+/* Preço alinhado */
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 14px;
+}
+.price {
+  font-size: 17px;
+  font-weight: 800;
+  color: #2469ff;
+}
+
+/* FOOTER */
+footer{
+  background:#ffffff;
+  color:#000000;
+  padding:45px 20px;
+  margin-top:50px;
+}
+
+.f-wrap{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+.zap-footer {
+  color: #000000;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  margin-top: 10px;
+  display: inline-block;
+}
+.zap-footer:hover {
+  opacity: 0.8;
+}
+footer h3{margin-bottom:10px;font-size:18px;}
+footer p{margin:6px 0;font-size:15px;opacity:0.85;}
+.rodape-bottom{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgb(255, 255, 255);opacity:0.85;}
+
+/* ------------------------------
+   RESPONSIVO
+------------------------------ */
+@media(max-width:980px){
+  .results{grid-template-columns:repeat(2,1fr);}
+  .searchbar { max-width: 360px; }
+}
+@media(max-width:700px){
+  .results{grid-template-columns:1fr;}
+  .menu-btn{ display:block; }
+  .brand h1 { display:none; }
+  header{ gap:8px; padding:10px 12px; }
+  .filter-horizontal { flex-direction: column; gap:10px; align-items: stretch; }
+  .banner-hero { height: 90px; border-radius: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <img src="https://static.arboimoveis.com.br/white-label-assets/9.531_LLPI/logoo-lopes-imoveis-principal1729866763946.jpg" alt="Lopes Imóveis">
+    <h1>LLOPES IMÓVEIS</h1>
+  </div>
+
+  <div class="searchbar">
+    <input id="q" type="text" placeholder="Buscar por bairro, cidade...">
+  </div>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+
+  <div class="mobile-menu" id="mobileMenu" style="display:none;">
+    <a href="index.html">Início</a>
+    <a href="busca.html">Buscar</a>
+    <a href="contato.html">Contato</a>
+  </div>
+</header>
+
+
+<!-- FILTRO HORIZONTAL -->
+<div class="filter-horizontal">
+  <select id="tipo">
+    <option value="">Tipo</option>
+    <option value="venda">Venda</option>
+    <option value="locacao">Locação</option>
+  </select>
+
+  <input id="cidade" placeholder="Cidade / Bairro">
+
+  <input id="valor" type="number" placeholder="Preço máx.">
+
+  <div class="filter-count">
+    <div>Resultados</div>
+    <div id="countTotal">—</div>
+  </div>
+
+  <button id="btnApply">Filtrar</button>
+</div>
+
+<!-- RESULTADOS -->
+<main class="main">
+  <section>
+    <h3 style="color:#777;margin:0 0 12px">Imovéis em destaque</h3>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-wrap">
+
+    <div>
+      <h3>Contato</h3>
+      <p><strong>Lopes Corretor</strong></p>
+      <p>📞 (73) 99984-1361</p>
+      <p><strong>Wellinton Lopes</strong></p>
+      <p>📞 (73) 98165-4001</p>
+      <p>📧 trabalhoimobiliariaS2@gmail.com</p>
+      <a href="https://wa.me/5599999999999" class="zap-footer" target="_blank" rel="noopener">📞 Fale Conosco</a>
+    </div>
+
+    <div>
+      <h3>Endereço</h3>
+      <p><strong>Green Gold</strong></p>
+      <p>BR 367 — Condomínio Green Gold Jardins</p>
+      <p>Eunápolis / BA</p>
+      <p>Seg a Sex: 8:30 às 17:30</p>
+    </div>
+
+  </div>
+
+  <div class="rodape-bottom">© <span id="ano"></span> LLopes Imóveis — Todos os direitos reservados.</div>
+</footer>
+
+<!-- FIREBASE + LÓGICA -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+signInAnonymously(auth);
+
+const resultsEl = document.getElementById("results");
+const countTotal = document.getElementById("countTotal");
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* FAVORITOS */
+let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
+
+let loaded = [];
+
+/* Escolhe foto com nomes variados (mais robusto) */
+function choosePhoto(im) {
+  if (!im) return "https://via.placeholder.com/800x600?text=Sem+foto";
+  if (Array.isArray(im.fotos) && im.fotos.length) return im.fotos[0];
+  if (im.fotoPrincipal) return im.fotoPrincipal;
+  if (im.foto1) return im.foto1;
+  if (im.imagem) return im.imagem;
+  if (im.capa) return im.capa;
+  if (im.image_url) return im.image_url;
+  if (im.url) return im.url;
+  return "https://via.placeholder.com/800x600?text=Sem+foto";
+}
+
+function money(v) {
+  return v ? "R$ " + Number(v).toLocaleString("pt-BR") : "Sob consulta";
+}
+
+/* Favoritar */
+function toggleFavorito(id) {
+  id = String(id);
+  if (favoritos.includes(id)) favoritos = favoritos.filter(x => x !== id);
+  else favoritos.push(id);
+
+  localStorage.setItem("favoritos", JSON.stringify(favoritos));
+  render(loaded);
+}
+
+/* Renderizar Cards */
+function render(items) {
+  resultsEl.innerHTML = "";
+  countTotal.textContent = items.length;
+
+  if (!items || items.length === 0) {
+    resultsEl.innerHTML = "<div style='color:#777;padding:18px;background:#fff;border-radius:10px'>Nenhum imóvel encontrado.</div>";
+    return;
+  }
+
+  items.forEach(it => {
+    const favActive = favoritos.includes(String(it.id)) ? "active" : "";
+
+    const card = document.createElement("div");
+    card.className = "property-card";
+    card.dataset.id = it.id; // permite clique no card
+
+    card.innerHTML = `
+      <div class="media-box">
+        <img src="${choosePhoto(it)}" alt="${(it.titulo || 'Imóvel')}">
+        <div class="dots" aria-hidden="true">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="fav-btn ${favActive}" data-id="${it.id}" title="Favoritar">★</div>
+        <div class="situacao">${it.tipo === "venda" ? "Venda" : "Locação"}</div>
+      </div>
+
+      <div class="body">
+        <span class="categoria">${it.categoria || "Imóvel"}</span>
+        <h4>${it.titulo || "Sem título"}</h4>
+        <div class="meta">${it.endereco || it.cidade || "Endereço não informado"}</div>
+
+        <div class="caracs">
+          <span class="item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="2" d="M3 21V10a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11"/><path stroke="currentColor" stroke-width="2" d="M3 14h18"/></svg>
+            ${it.quartos || 0}
+          </span>
+
+          <span class="item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="2" d="M12 3v3m0 3v12m-6-6h12"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>
+            ${it.banheiros || 0}
+          </span>
+
+          ${it.vagas !== undefined ? `
+            <span class="item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="2" d="M3 20v-9l9-6 9 6v9"/><path stroke="currentColor" stroke-width="2" d="M7 20v-4h10v4"/></svg>
+              ${it.vagas}
+            </span>
+          ` : ""}
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        <div></div>
+        <div class="price">${money(it.preco)}</div>
+      </div>
+    `;
+
+    /* Favoritar */
+    const favEl = card.querySelector(".fav-btn");
+    if (favEl) {
+      favEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idFav = String(e.currentTarget.dataset.id);
+        toggleFavorito(idFav);
+      });
+    }
+
+    /* Abrir detalhes */
+    card.addEventListener("click", () => {
+      window.location.href = `detalhes.html?id=${encodeURIComponent(it.id)}`;
+    });
+
+    resultsEl.appendChild(card);
+  });
+}
+
+/* Carregar todos */
+async function loadAll() {
+  try {
+    const q = query(collection(db, "imoveis"), orderBy("titulo"));
+    const snap = await getDocs(q);
+    loaded = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    render(loaded);
+  } catch (err) {
+    console.error("Erro ao carregar imóveis:", err);
+    resultsEl.innerHTML = "<div style='color:#a00'>Erro ao carregar imóveis.</div>";
+  }
+}
+loadAll();
+
+/* Busca (barra) */
+document.getElementById("q").addEventListener("keyup", () => {
+  const qv = document.getElementById("q").value.trim().toLowerCase();
+  if (!qv) return render(loaded);
+
+  render(
+    loaded.filter(it =>
+      ((it.titulo || "") + " " + (it.cidade || "") + " " + (it.endereco || "")).toLowerCase().includes(qv)
+    )
+  );
+});
+
+/* Filtros (horizontal) */
+document.getElementById("btnApply").addEventListener("click", () => {
+  const tipo = document.getElementById("tipo").value;
+  const cidade = (document.getElementById("cidade").value || "").toLowerCase();
+  const preco = Number(document.getElementById("valor").value) || 0;
+
+  const filtered = loaded.filter(it => {
+    if (tipo && it.tipo !== tipo) return false;
+    if (cidade && !(it.cidade || "").toLowerCase().includes(cidade)) return false;
+    if (preco && Number(it.preco) > preco) return false;
+    return true;
+  });
+
+  render(filtered);
+});
+
+/* Mobile menu toggle */
+function toggleMenu() {
+  const el = document.getElementById("mobileMenu");
+  if (!el) return;
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+
+/* close mobile menu when clicking outside */
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.querySelector('.menu-btn');
+  if (!menu || !btn) return;
+  if (e.target === btn) return;
+  if (!menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalhes do Imóvel — LLOPES IMÓVEIS</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul: #0a3b77;
+      --muted:#6b7280;
+      --bg:#f5f6f9;
+      --card:#ffffff;
+      --radius:14px;
+      --transition:200ms;
+      --maxw:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial;
+      margin:0;background:var(--bg);color:#0f172a;-webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* HEADER */
+    header{
+      background:#0b1220;
+      color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:1100;
+      box-shadow:0 3px 10px rgba(2,6,23,.06);
+    }
+    header a.logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+    header .nav{display:flex;gap:12px;align-items:center}
+    header .nav a{color:#cbd5e1;text-decoration:none;font-size:14px;padding:8px;border-radius:8px}
+    header .nav a:hover{background:rgba(255,255,255,.03);color:#fff}
+
+    /* HERO */
+    .hero{
+      width:100%;height:420px;background:#e9eef7 center/cover no-repeat;border-bottom:4px solid var(--azul);
+      display:flex;align-items:flex-end;padding:24px;
+    }
+    .hero .overlay{
+      width:100%;max-width:var(--maxw);margin:0 auto;background:linear-gradient(180deg, transparent, rgba(0,0,0,.18));
+      color:#fff;padding:16px;border-radius:10px;
+    }
+
+    /* MAIN LAYOUT */
+    .container{
+      max-width:var(--maxw);margin:-40px auto 40px;padding:20px;display:grid;grid-template-columns: 1.6fr 1fr;gap:26px;
+    }
+
+    /* GALLERY / SLIDER */
+    .gallery{
+      background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(14,30,37,.06);
+      display:flex;flex-direction:column;gap:12px;
+    }
+
+    .main-photo{
+      width:100%;height:460px;border-radius:12px;object-fit:cover;background:#f1f3f5;
+      display:block;border:1px solid #eef2f6;
+    }
+
+    .thumbs{
+      display:flex;gap:10px;overflow-x:auto;padding:6px 4px;
+    }
+    .thumbs img{width:116px;height:84px;border-radius:8px;object-fit:cover;cursor:pointer;opacity:.9;transition:transform var(--transition),opacity var(--transition)}
+    .thumbs img:hover{transform:translateY(-4px);opacity:1}
+
+    .gallery-controls{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+    .dots{display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#e6e9ee;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.02)}
+    .dot.active{background:var(--azul)}
+
+    /* SIDEBAR */
+    .sidebar{
+      background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(14,30,37,.06);position:relative;
+    }
+    .title{font-size:22px;font-weight:800;margin:0 0 6px}
+    .price{font-size:26px;color:var(--azul);font-weight:800;margin:0 0 12px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);margin-bottom:12px}
+    .meta .item{background:#f8fafc;padding:8px 10px;border-radius:8px;font-size:14px;color:#374151}
+    .address{font-size:15px;color:#475569;margin-bottom:12px}
+
+    .cta-row{display:flex;gap:10px;margin-top:8px}
+    .btn{padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--azul);color:#fff}
+    .btn-outline{background:transparent;border:1px solid #e6eef7;color:#0f172a}
+
+    /* FAVORITE */
+    .fav-btn{
+      position:absolute;right:16px;top:16px;background:#fff;border-radius:12px;padding:8px;cursor:pointer;border:1px solid #eef2f8;box-shadow:0 6px 18px rgba(2,6,23,.06);
+      font-size:18px;
+    }
+    .fav-btn.active{background:#fff4f6;border-color:#ff6b81;color:#ff375f}
+
+    /* DESCRIPTION & MAP */
+    .description{
+      margin:18px auto 60px;max-width:var(--maxw);background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(14,30,37,.04);font-size:16px;line-height:1.7;
+    }
+    .map{height:320px;border-radius:10px;overflow:hidden;border:1px solid #eef2f7;margin-top:12px}
+
+    /* WHATSAPP FLOAT */
+    .whatsapp{
+      position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:1400;box-shadow:0 12px 30px rgba(2,6,23,.18);cursor:pointer;border:none;
+    }
+
+    /* SKELETON */
+    .skeleton{background:linear-gradient(90deg,#eee,#f6f7fb,#eee);background-size:200% 100%;animation:shimmer 1.2s infinite}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    .sk-hero{height:220px;border-radius:8px}
+    .sk-main{height:460px;border-radius:12px}
+    .sk-thumb{width:116px;height:84px;border-radius:8px}
+    .sk-line{height:20px;width:100%;border-radius:8px}
+    .sk-small{height:14px;width:60px;border-radius:8px}
+
+    /* RESPONSIVE: TABLET */
+    @media (max-width:1024px){
+      .container{grid-template-columns: 1fr;gap:18px;margin-top:-24px;padding:18px}
+      .main-photo{height:360px}
+      .hero{height:320px}
+    }
+
+    /* RESPONSIVE: MOBILE */
+    @media (max-width:600px){
+      .hero{height:220px;padding:12px}
+      .hero .overlay{padding:10px}
+      .main-photo{height:260px;border-radius:12px}
+      .thumbs img{width:90px;height:66px}
+      .sidebar{padding:14px}
+      .title{font-size:18px}
+      .price{font-size:20px}
+      .cta-row{flex-direction:column}
+      header{padding:12px}
+      .description{padding:16px}
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">LLOPES IMÓVEIS</a>
+  <nav class="nav" aria-label="Navegação">
+    <a href="index.html">Início</a>
+    <a href="imoveis.html">Imóveis</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</header>
+
+<!-- HERO (imagem grande) -->
+<section id="hero" class="hero skeleton sk-hero" aria-hidden="true">
+  <div class="overlay" id="heroOverlay" style="background:transparent">
+    <!-- opcional conteúdo -->
+  </div>
+</section>
+
+<!-- CONTAINER PRINCIPAL -->
+<main class="container" role="main">
+
+  <!-- GALERIA -->
+  <section class="gallery" aria-label="Galeria de imagens">
+    <img id="mainPhoto" class="main-photo skeleton sk-main" alt="Foto principal do imóvel" src="">
+
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div id="thumbs" class="thumbs" aria-hidden="false">
+        <!-- thumbs aparecem aqui -->
+        <div class="sk-thumb skeleton" style="margin-right:8px"></div>
+        <div class="sk-thumb skeleton" style="margin-right:8px"></div>
+        <div class="sk-thumb skeleton" style="margin-right:8px"></div>
+      </div>
+
+      <div id="dots" class="dots" aria-hidden="false">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Informações do imóvel">
+    <button id="favBtn" class="fav-btn" aria-pressed="false" title="Favoritar">♡</button>
+
+    <h1 id="title" class="title skeleton sk-line">—</h1>
+    <div id="price" class="price skeleton sk-line">—</div>
+
+    <div class="meta">
+      <div id="rooms" class="item skeleton sk-small">—</div>
+      <div id="area" class="item skeleton sk-small">—</div>
+      <div id="type" class="item skeleton sk-small">—</div>
+    </div>
+
+    <div id="address" class="address skeleton sk-line">—</div>
+
+    <div class="cta-row">
+      <button id="contactWhats" class="btn btn-primary">Abrir WhatsApp</button>
+      <button id="shareBtn" class="btn btn-outline">Compartilhar</button>
+    </div>
+
+    <div id="map" class="map skeleton sk-main" style="margin-top:14px"></div>
+  </aside>
+</main>
+
+<!-- DESCRIÇÃO -->
+<section id="description" class="description skeleton sk-line" aria-label="Descrição do imóvel">
+  <!-- descrição aqui -->
+</section>
+
+<!-- WHATSAPP FLUTUANTE -->
+<button id="whFloat" class="whatsapp" aria-label="Abrir WhatsApp">💬</button>
+
+<!-- SCRIPTS -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  // ---------- CONFIG ----------
+  const firebaseConfig = {
+    apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+    authDomain: "lopes-corretor-2160b.firebaseapp.com",
+    projectId: "lopes-corretor-2160b",
+    storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+    messagingSenderId: "1024463686580",
+    appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1",
+    measurementId: "G-WK8BN8JBMB"
+  };
+
+  // coloque aqui o número do corretor se não houver d.contato.whatsapp (ex: '5511999999999')
+  const DEFAULT_WHATS = '5511999999999';
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ---------- HELPERS ----------
+  const $ = id => document.getElementById(id);
+  function getIdFromUrl(){ return new URLSearchParams(location.search).get('id') }
+  function isSkeleton(el){ return el && el.classList.contains('skeleton') }
+  function removeSkeletons(){
+    ['hero','mainPhoto','title','price','rooms','area','type','address','map','description'].forEach(id=>{
+      const el = $(id);
+      if(!el) return;
+      el.classList.remove('skeleton');
+    });
+    const hero = $('hero');
+    if(hero) hero.classList.remove('skeleton');
+  }
+
+  // ---------- FAVORITOS ----------
+  const FAV_KEY = 'llopes_favs_v2';
+  function getFavs(){ try{return JSON.parse(localStorage.getItem(FAV_KEY) || '[]')}catch(e){return []} }
+  function saveFavs(a){ localStorage.setItem(FAV_KEY, JSON.stringify(a)) }
+  function isFav(id){ return getFavs().includes(id) }
+  function toggleFav(id){
+    const cur = getFavs();
+    if(cur.includes(id)){ const n = cur.filter(x=>x!==id); saveFavs(n); return false; }
+    cur.push(id); saveFavs(cur); return true;
+  }
+
+  // ---------- SLIDER ----------
+  let images = [];
+  let idx = 0;
+  let interval = null;
+  const INTERVAL_MS = 3500;
+
+  function renderThumbs(){
+    const thumbs = $('thumbs'); thumbs.innerHTML = '';
+    images.forEach((src,i)=>{
+      const img = document.createElement('img');
+      img.src = src; img.alt = `Imagem ${i+1}`;
+      img.onclick = ()=>{ showSlide(i); resetAutoplay(); }
+      img.loading = 'lazy';
+      thumbs.appendChild(img);
+    });
+  }
+
+  function renderDots(){
+    const dWrap = $('dots'); dWrap.innerHTML = '';
+    images.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className = 'dot'; d.onclick = ()=>{ showSlide(i); resetAutoplay(); };
+      dWrap.appendChild(d);
+    });
+    updateDots();
+  }
+
+  function showSlide(i){
+    if(!images.length) return;
+    idx = ((i % images.length) + images.length) % images.length;
+    $('mainPhoto').src = images[idx];
+    $('hero').style.backgroundImage = `url('${images[idx]}')`;
+    updateDots();
+  }
+
+  function updateDots(){
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    dots.forEach((d,i)=> d.classList.toggle('active', i === idx));
+  }
+
+  function startAutoplay(){
+    stopAutoplay();
+    interval = setInterval(()=> showSlide(idx+1), INTERVAL_MS);
+  }
+  function stopAutoplay(){ if(interval) clearInterval(interval); interval = null }
+  function resetAutoplay(){ stopAutoplay(); startAutoplay(); }
+
+  // ---------- LOAD DATA ----------
+  async function load(){
+    const id = getIdFromUrl();
+    if(!id){ alert('ID do imóvel não informado na URL. Use ?id=seuId'); return; }
+
+    try{
+      const snap = await getDoc(doc(db, 'imoveis', id));
+      if(!snap.exists()){ alert('Imóvel não encontrado'); return; }
+      const data = snap.data();
+
+      // populate basic fields
+      $('title').textContent = data.titulo || 'Imóvel';
+      $('price').textContent = data.preco ? `R$ ${Number(data.preco).toLocaleString('pt-BR')}` : 'Sob consulta';
+      $('rooms').textContent = data.quartos ? `${data.quartos} quarto(s)` : '—';
+      $('area').textContent = data.area ? `${data.area} m²` : '—';
+      $('type').textContent = data.tipo || '—';
+      $('address').textContent = data.endereco || 'Endereço não informado';
+      $('description').textContent = data.descricao || 'Sem descrição adicional.';
+
+      // images fallback
+      images = Array.isArray(data.galeria) && data.galeria.length ? data.galeria.slice() : (data.imagem ? [data.imagem] : []);
+      if(images.length === 0) images = ['https://via.placeholder.com/1600x900?text=Sem+imagem'];
+
+      // render thumbs/dots/first slide
+      renderThumbs();
+      renderDots();
+      showSlide(0);
+      startAutoplay();
+
+      // hero background class remove
+      removeSkeletons();
+
+      // favorite button state
+      const favBtn = $('favBtn');
+      if(isFav(id)){ favBtn.classList.add('active'); favBtn.innerText = '❤' } else { favBtn.innerText = '♡' }
+      favBtn.onclick = ()=>{
+        const now = toggleFav(id);
+        favBtn.classList.toggle('active', now);
+        favBtn.innerText = now ? '❤' : '♡';
+      }
+
+      // WhatsApp
+      const phone = (data.contato && data.contato.whatsapp) ? String(data.contato.whatsapp).replace(/\D/g,'') : DEFAULT_WHATS;
+      const msg = encodeURIComponent(`Olá! Tenho interesse no imóvel: ${data.titulo || ''} - ${location.href}`);
+      const waLink = `https://wa.me/${phone}?text=${msg}`;
+
+      $('contactWhats').onclick = ()=> window.open(waLink,'_blank');
+      $('whFloat').onclick = ()=> window.open(waLink,'_blank');
+
+      // compartilhar
+      $('shareBtn').onclick = async ()=>{
+        try{
+          if(navigator.share){
+            await navigator.share({title: data.titulo || 'Imóvel', text: data.titulo || '', url: location.href});
+          } else {
+            await navigator.clipboard.writeText(location.href);
+            alert('Link copiado para a área de transferência.');
+          }
+        }catch(e){ console.warn('share cancelled or failed',e) }
+      };
+
+      // map embed
+      const mapEl = $('map');
+      if(data.latitude && data.longitude){
+        mapEl.innerHTML = `<iframe width="100%" height="100%" style="border:0" loading="lazy"
+          src="https://www.google.com/maps?q=${data.latitude},${data.longitude}&output=embed"></iframe>`;
+      } else if(data.endereco){
+        mapEl.innerHTML = `<iframe width="100%" height="100%" style="border:0" loading="lazy"
+          src="https://www.google.com/maps?q=${encodeURIComponent(data.endereco)}&output=embed"></iframe>`;
+      } else {
+        mapEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:${'#6b7280'}">Localização não disponível</div>`;
+      }
+
+    }catch(err){
+      console.error(err);
+      alert('Erro ao carregar os dados. Veja o console.');
+    }
+  }
+
+  // init
+  load();
+
+  // pause autoplay on visibilitychange to save resources
+  document.addEventListener('visibilitychange', ()=> { if(document.hidden) stopAutoplay(); else startAutoplay(); });
+
+  // ensure autoplay stops on touch interactions (user control)
+  document.addEventListener('touchstart', ()=> stopAutoplay(), {passive:true});
+  document.addEventListener('mouseover', ()=> stopAutoplay());
+  document.addEventListener('mouseout', ()=> startAutoplay());
+
+</script>
+
+</body>
+</html>
